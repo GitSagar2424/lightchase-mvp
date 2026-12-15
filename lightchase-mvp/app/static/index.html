@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loyago + SeatJump MVP</title>
+<style>
+  :root { --ink:#0e1a26; --gold:#a8823f; --muted:#5d6672; --line:#dfe3e8; --bg:#fbfaf7; --navy:#1d3a5c; --ok:#1c7a4a; --warn:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { margin:0; font:600 22px Georgia,serif; letter-spacing:.3px; }
+  header span { color:var(--muted); font-size:13px; }
+  .banner { background:#fff6e0; border-bottom:1px solid #ecd9a6; padding:8px 24px; font-size:13px; color:#6b5316; }
+  nav { display:flex; gap:4px; padding:0 24px; border-bottom:1px solid var(--line); background:#fff; }
+  nav button { background:none; border:none; padding:12px 14px; font:inherit; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; }
+  nav button.on { color:var(--ink); border-color:var(--gold); font-weight:600; }
+  main { max-width:980px; margin:0 auto; padding:20px 24px 60px; }
+  section { display:none; } section.on { display:block; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:14px; }
+  label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:4px; }
+  input, select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; min-width:120px; }
+  input[type=radio], input[type=checkbox] { min-width:0; width:auto; padding:0; }
+  button.btn { background:var(--navy); color:#fff; border:none; padding:9px 16px; border-radius:6px; font:inherit; cursor:pointer; }
+  button.btn.alt { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+  .card h3 { margin:0 0 2px; font:600 17px Georgia,serif; }
+  .meta { color:var(--muted); font-size:13px; }
+  .cabins { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; margin:10px 0; }
+  .cabin { border:1px solid var(--line); border-radius:6px; padding:8px 10px; cursor:pointer; }
+  .cabin.sel { border-color:var(--gold); background:#fdf8ec; }
+  .cabin b { display:block; font-size:16px; }
+  .badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; margin-top:3px; }
+  .good_value { background:#e3f4ea; color:var(--ok); } .fair { background:#eef0f3; color:var(--muted); }
+  .high { background:#fde8e6; color:var(--warn); } .unknown { background:#eef0f3; color:var(--muted); }
+  .upg { margin-top:6px; padding:8px 10px; background:#f3f6fb; border-radius:6px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .upg label { flex-direction:row; align-items:center; gap:6px; font-size:14px; color:var(--ink); }
+  .msg { padding:10px 12px; border-radius:6px; margin:10px 0; font-size:14px; }
+  .msg.err { background:#fde8e6; color:var(--warn); } .msg.ok { background:#e3f4ea; color:var(--ok); }
+  .timer { font:600 18px ui-monospace,monospace; color:var(--navy); }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  .big { font:600 28px Georgia,serif; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media(max-width:760px){ .two{grid-template-columns:1fr;} }
+  .tips { font-size:13px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<header><h1>Loyago + SeatJump</h1><span>MVP demo on mock airline data (fictional carriers, fake payments)</span></header>
+<div class="banner">Nothing here is real: flights are generated, cards are simulated, and no airline is connected. Prices are in GBP.</div>
+<nav>
+  <button data-tab="book" class="on">Book (Loyago)</button>
+  <button data-tab="trips">My trips &amp; wallet</button>
+  <button data-tab="sj">SeatJump: any booking source</button>
+  <button data-tab="airline">Airline panel</button>
+</nav>
+<main>
+
+<section id="book" class="on">
+  <div class="row">
+    <label>Your email<input id="email" value="traveller@example.com"></label>
+    <label>From<select id="from"></select></label>
+    <label>To<select id="to"></select></label>
+    <label>Date<input id="date" type="date"></label>
+    <button class="btn" id="search">Search flights</button>
+  </div>
+  <div id="results"></div>
+  <div id="checkout" class="card" style="display:none"></div>
+</section>
+
+<section id="trips">
+  <div class="row">
+    <label>Email<input id="tripsEmail" value="traveller@example.com"></label>
+    <button class="btn" id="loadTrips">Load</button>
+  </div>
+  <div class="two">
+    <div><h3>Wallet</h3><div class="big" id="bal">-</div><div id="ledger"></div></div>
+    <div><h3>Trips</h3><div id="trips-list"></div></div>
+  </div>
+  <div id="tripMsg"></div>
+</section>
+
+<section id="sj">
+  <p class="meta">SeatJump sells the upgrade whichever channel the ticket was bought through. Simulate a ticket bought elsewhere, then upgrade it.</p>
+  <div class="card">
+    <h3>1. Ticket bought on another site</h3>
+    <div class="row">
+      <label>From<select id="xFrom"></select></label>
+      <label>To<select id="xTo"></select></label>
+      <label>Cabin<select id="xCabin"><option value="economy">Economy</option><option value="premium_economy">Premium Economy</option></select></label>
+      <label>Name<input id="xName" value="Demo Passenger"></label>
+      <label>Email<input id="xEmail" value="demo@example.com"></label>
+      <button class="btn alt" id="xCreate">Create external booking</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>2. Look up the booking and upgrade</h3>
+    <div class="row"><label>PNR<input id="xPnr" placeholder="e.g. 7KQ2MX"></label>
+      <button class="btn" id="xLookup">Show upgrade offers</button></div>
+    <div id="xOffers"></div>
+  </div>
+</section>
+
+<section id="airline">
+  <div class="two">
+    <div class="card">
+      <h3>Set a fixed upgrade price</h3>
+      <div class="row">
+        <label>From<select id="pFrom"></select></label>
+        <label>To<select id="pTo"></select></label>
+        <label>Ticket cabin<select id="pFromCabin"><option value="economy">Economy</option><option value="premium_economy">Premium Economy</option></select></label>
+        <label>Upgrade to<select id="pToCabin"><option value="business">Business</option><option value="first">First</option></select></label>
+        <label>Price (£)<input id="pPrice" type="number" min="1" value="950"></label>
+        <label>Airline key<input id="pKey" value="demo-airline-key"></label>
+        <button class="btn" id="pSave">Save price</button>
+      </div>
+      <div class="tips">Travellers who already hold a 15-minute price lock keep their locked price.</div>
+      <div id="pMsg"></div>
+    </div>
+    <div class="card">
+      <h3>What SeatJump has sold</h3>
+      <button class="btn alt" id="rLoad">Refresh report</button>
+      <div id="report"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const CAB = {economy:"Economy", premium_economy:"Premium Economy", business:"Business", first:"First"};
+const AIRPORTS = ["LHR","JFK","DXB","SIN","DEL","LAX"];
+const gbp = p => "£" + (p/100).toLocaleString("en-GB", {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmt = iso => new Date(iso).toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit", timeZone:"UTC"}) + " UTC";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function api(path, opts={}) {
+  const r = await fetch(path, {headers:{"Content-Type":"application/json", ...(opts.headers||{})}, ...opts});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : "Request failed");
+  return data;
+}
+const msg = (el, text, kind="err") => { $(el).innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : ""; };
+
+// tabs
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+});
+
+// selects
+function fill(sel, def) { $(sel).innerHTML = AIRPORTS.map(a => `<option ${a===def?"selected":""}>${a}</option>`).join(""); }
+["#from","#xFrom","#pFrom"].forEach(s => fill(s, "LHR"));
+["#to","#xTo","#pTo"].forEach(s => fill(s, "JFK"));
+const tomorrow = new Date(Date.now() + 86400000); $("#date").value = tomorrow.toISOString().slice(0,10);
+
+// ---------- Book ----------
+let flights = {}, sel = null, timerId = null;
+
+$("#search").onclick = async () => {
+  $("#checkout").style.display = "none"; clearInterval(timerId);
+  const q = new URLSearchParams({origin:$("#from").value, dest:$("#to").value, date:$("#date").value});
+  try {
+    const list = await api("/api/flights?" + q);
+    flights = Object.fromEntries(list.map(f => [f.id, f])); sel = null;
+    $("#results").innerHTML = list.length ? list.map(card).join("") : `<div class="msg err">No flights found. Try another date (next 14 days) or route.</div>`;
+    if (list.length) { try { const t = await api("/api/travel-sense/" + $("#to").value);
+      $("#results").insertAdjacentHTML("beforeend", `<div class="tips"><b>Travel Sense (${esc(t.airport)}):</b> ${t.tips.map(esc).join(" ")}</div>`); } catch(e){} }
+  } catch (e) { $("#results").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+};
+
+function card(f) {
+  const cabins = f.cabins.filter(c => c.cabin === "economy" || c.cabin === "premium_economy").map(c => `
+    <div class="cabin" data-f="${f.id}" data-c="${c.cabin}">
+      ${CAB[c.cabin]}<b>${gbp(c.fare_pence)}</b>
+      <span class="badge ${c.price_sense.verdict}" title="${esc(c.price_sense.message)}">${c.price_sense.verdict.replace("_"," ")}</span>
+      <div class="meta">${esc(c.price_sense.message)}</div>
+      <div class="meta">${c.seats_left} seats left</div>
+    </div>`).join("");
+  return `<div class="card" id="c-${f.id}"><h3>${esc(f.origin)} → ${esc(f.dest)} · ${esc(f.airline)} ${esc(f.flight_no)}</h3>
+    <div class="meta">Departs ${fmt(f.depart_at)} · arrives ${fmt(f.arrive_at)}</div>
+    <div class="cabins">${cabins}</div><div class="upgslot"></div></div>`;
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest(".cabin"); if (!el) return;
+  const f = flights[el.dataset.f]; const cab = el.dataset.c;
+  sel = {flight: f, cabin: cab, upgrade: ""};
+  document.querySelectorAll(".cabin").forEach(x => x.classList.remove("sel")); el.classList.add("sel");
+  document.querySelectorAll(".upgslot").forEach(x => x.innerHTML = "");
+  const offers = f.upgrade_offers.filter(o => o.from_cabin === cab);
+  const box = document.querySelector(`#c-${CSS.escape(f.id)} .upgslot`);
+  box.innerHTML = `<div class="upg"><b>Add a fixed-price upgrade:</b>
+    <label><input type="radio" name="upg" value="" checked> None</label>
+    ${offers.map(o => `<label><input type="radio" name="upg" value="${o.to_cabin}" ${o.available?"":"disabled"}>
+      ${CAB[o.to_cabin]} +${gbp(o.price_pence)}${o.available?"":" (sold out)"}</label>`).join("")}
+    <button class="btn" id="goCheckout">Continue</button></div>`;
+});
+
+document.addEventListener("click", async e => {
+  if (e.target.id !== "goCheckout") return;
+  sel.upgrade = (document.querySelector('input[name=upg]:checked') || {}).value || "";
+  const email = $("#email").value.trim();
+  let quote = null;
+  try {
+    if (sel.upgrade) quote = await api("/api/seatjump/quotes", {method:"POST", body:JSON.stringify({flight_id: sel.flight.id, from_cabin: sel.cabin, to_cabin: sel.upgrade})});
+    const w = await api("/api/wallet?email=" + encodeURIComponent(email));
+    showCheckout(quote, w.balance_pence);
+  } catch (err) { $("#checkout").style.display = "block"; $("#checkout").innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+});
+
+function showCheckout(quote, balance) {
+  const fare = sel.flight.cabins.find(c => c.cabin === sel.cabin).fare_pence;
+  const total = fare + (quote ? quote.price_pence : 0);
+  const box = $("#checkout"); box.style.display = "block";
+  box.innerHTML = `<h3>Checkout</h3>
+    <div class="meta">${esc(sel.flight.origin)} → ${esc(sel.flight.dest)} · ${esc(sel.flight.flight_no)} · ${CAB[sel.cabin]} ${gbp(fare)}
+      ${quote ? `<br>Upgrade to ${CAB[quote.to_cabin]} +${gbp(quote.price_pence)} <b>locked for <span class="timer" id="timer"></span></b>` : ""}</div>
+    <div class="row" style="margin-top:10px">
+      <label>Passenger name<input id="pname" value="Asha Rao"></label>
+      <label>Card<select id="card"><option value="tok_demo">Test card (succeeds)</option><option value="tok_fail">Test card (declined)</option></select></label>
+      <label><span>Use wallet credit (have ${gbp(balance)})</span>
+        <input id="useCredits" type="number" min="0" step="0.01" max="${(Math.min(balance,total)/100).toFixed(2)}" value="0"></label>
+    </div>
+    <div class="big">${gbp(total)}</div>
+    <button class="btn" id="pay" style="margin-top:8px">Pay and book</button><div id="payMsg"></div>`;
+  clearInterval(timerId);
+  if (quote) {
+    let left = quote.seconds_remaining;
+    const tick = () => { const t = $("#timer"); if (!t) return;
+      if (left <= 0) { t.textContent = "expired"; $("#pay").disabled = true; msg("#payMsg", "Price lock expired. Search again to get a new price."); clearInterval(timerId); return; }
+      t.textContent = String(Math.floor(left/60)).padStart(2,"0") + ":" + String(left%60).padStart(2,"0"); left--; };
+    tick(); timerId = setInterval(tick, 1000);
+  }
+  $("#pay").onclick = async () => {
+    $("#pay").disabled = true;
+    try {
+      const b = await api("/api/bookings", {method:"POST", body: JSON.stringify({
+        flight_id: sel.flight.id, cabin: sel.cabin, passenger_name: $("#pname").value, email: $("#email").value.trim(),
+        quote_id: quote ? quote.quote_id : null, payment_token: $("#card").value,
+        use_credits_pence: Math.round(parseFloat($("#useCredits").value || "0") * 100)})});
+      clearInterval(timerId);
+      box.innerHTML = `<div class="msg ok">Booked. Reference <b>${esc(b.pnr)}</b> · ${CAB[b.cabin]}${b.upgraded ? " (upgraded from " + CAB[b.original_cabin] + ")" : ""}.
+        Card charged ${gbp(b.card_charged_pence)}${b.credits_used_pence ? ", wallet credit used " + gbp(b.credits_used_pence) : ""}.</div>`;
+    } catch (err) { $("#pay").disabled = false; msg("#payMsg", err.message); }
+  };
+}
+
+// ---------- Trips & wallet ----------
+$("#loadTrips").onclick = loadTrips;
+async function loadTrips() {
+  const email = $("#tripsEmail").value.trim();
+  try {
+    const [w, t] = await Promise.all([api("/api/wallet?email=" + encodeURIComponent(email)), api("/api/bookings?email=" + encodeURIComponent(email))]);
+    $("#bal").textContent = gbp(w.balance_pence);
+    $("#ledger").innerHTML = w.ledger.length ? `<table>${w.ledger.map(l => `<tr><td>${esc(l.reason)}</td><td>${l.delta_pence<0?"-":"+"}${gbp(Math.abs(l.delta_pence))}</td></tr>`).join("")}</table>` : `<div class="meta">No wallet activity yet.</div>`;
+    $("#trips-list").innerHTML = t.length ? t.map(b => `<div class="card"><b>${esc(b.pnr)}</b> · ${esc(b.flight.origin)} → ${esc(b.flight.dest)} · ${CAB[b.cabin]}${b.upgraded ? " (upgraded)" : ""}
+      <div class="meta">${esc(b.flight.airline)} ${esc(b.flight.flight_no)} · ${fmt(b.flight.depart_at)}</div>
+      ${b.upgrade_offers.map(o => `<button class="btn alt" style="margin:6px 6px 0 0" data-pnr="${esc(b.pnr)}" data-to="${o.to_cabin}" ${o.available?"":"disabled"}>Upgrade to ${CAB[o.to_cabin]} ${gbp(o.price_pence)}</button>`).join("")}</div>`).join("") : `<div class="meta">No trips yet.</div>`;
+    msg("#tripMsg", "");
+  } catch (e) { msg("#tripMsg", e.message); }
+}
+async function buyUpgrade(pnr, to, msgSel, afterFn) {
+  try {
+    const q = await api("/api/seatjump/quotes", {method:"POST", body: JSON.stringify({pnr, to_cabin: to})});
+    if (!confirm(`Upgrade to ${CAB[to]} for ${gbp(q.price_pence)}? Price locked for 15 minutes.`)) return;
+    const r = await api(`/api/seatjump/quotes/${q.quote_id}/accept`, {method:"POST", body: JSON.stringify({pnr})});
+    if (afterFn) await afterFn();   // refresh the list first, then show the result message
+    msg(msgSel, `Upgraded ${r.pnr} to ${CAB[r.to_cabin]}. Card charged ${gbp(r.card_charged_pence)}.`, "ok");
+  } catch (e) { msg(msgSel, e.message); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-pnr]"); if (!b) return;
+  buyUpgrade(b.dataset.pnr, b.dataset.to, b.closest("#sj") ? "#xMsg" : "#tripMsg", () => b.closest("#sj") ? $("#xLookup").onclick() : loadTrips());
+});
+
+// ---------- SeatJump any-source ----------
+$("#xCreate").onclick = async () => {
+  try {
+    const b = await api("/api/external-bookings", {method:"POST", body: JSON.stringify({origin:$("#xFrom").value, dest:$("#xTo").value,
+      cabin:$("#xCabin").value, passenger_name:$("#xName").value, email:$("#xEmail").value})});
+    $("#xPnr").value = b.pnr; $("#xOffers").innerHTML = `<div class="msg ok">External booking created: ${esc(b.pnr)}. Now click "Show upgrade offers".</div>`;
+  } catch (e) { $("#xOffers").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+};
+$("#xLookup").onclick = async () => {
+  try {
+    const b = await api("/api/bookings/" + encodeURIComponent($("#xPnr").value.trim()));
+    $("#xOffers").innerHTML = `<div class="card"><b>${esc(b.pnr)}</b> · booked via <b>${esc(b.source)}</b> · ${esc(b.flight.origin)} → ${esc(b.flight.dest)} · ${CAB[b.cabin]}${b.upgraded?" (upgraded)":""}
+      <div>${b.upgrade_offers.map(o => `<button class="btn alt" style="margin:6px 6px 0 0" data-pnr="${esc(b.pnr)}" data-to="${o.to_cabin}" ${o.available?"":"disabled"}>${CAB[o.to_cabin]} ${gbp(o.price_pence)}</button>`).join("") || '<span class="meta">No upgrade available.</span>'}</div></div><div id="xMsg"></div>`;
+  } catch (e) { $("#xOffers").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+};
+
+// ---------- Airline panel ----------
+$("#pSave").onclick = async () => {
+  try {
+    const r = await api("/api/airline/upgrade-prices", {method:"PUT", headers:{"X-Airline-Key":$("#pKey").value}, body: JSON.stringify({
+      origin:$("#pFrom").value, dest:$("#pTo").value, from_cabin:$("#pFromCabin").value, to_cabin:$("#pToCabin").value,
+      price_pence: Math.round(parseFloat($("#pPrice").value) * 100)})});
+    msg("#pMsg", `${r.origin}-${r.dest} ${CAB[r.from_cabin]} to ${CAB[r.to_cabin]} is now ${gbp(r.price_pence)}.`, "ok");
+  } catch (e) { msg("#pMsg", e.message); }
+};
+$("#rLoad").onclick = async () => {
+  try {
+    const r = await api("/api/airline/report", {headers:{"X-Airline-Key":$("#pKey").value}});
+    $("#report").innerHTML = `<table>
+      <tr><td>Upgrades sold</td><td>${r.upgrades_sold}</td></tr>
+      <tr><td>Gross upgrade revenue</td><td>${gbp(r.gross_upgrade_revenue_pence)}</td></tr>
+      <tr><td>SeatJump fees (paid only on sale)</td><td>${gbp(r.seatjump_fees_pence)}</td></tr>
+      <tr><td>Net to airline</td><td><b>${gbp(r.net_to_airline_pence)}</b></td></tr>
+      <tr><td>By booking source</td><td>${Object.entries(r.upgrades_by_booking_source).map(([k,v]) => esc(k)+": "+v).join(", ") || "-"}</td></tr></table>
+      ${r.by_route.length ? `<table style="margin-top:8px"><tr><th>Route</th><th>Cabin</th><th>Sold</th><th>Gross</th></tr>${r.by_route.map(x => `<tr><td>${esc(x.origin)}-${esc(x.dest)}</td><td>${CAB[x.to_cabin]}</td><td>${x.n}</td><td>${gbp(x.gross)}</td></tr>`).join("")}</table>` : ""}`;
+  } catch (e) { $("#report").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+};
+</script>
+</body>
+</html>
