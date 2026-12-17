@@ -21,3 +21,6 @@ Run locally with `python -m http.server 8000 --directory mobile-demo`. Open http
 - Configure a fictional airline pilot in the Airline portal to demonstrate setting the business upgrade price and stock. No real airline or hotel is connected.
 
 Run regression tests: `node tests/mobile-demo.test.cjs`.
+
+## Luxury visual refresh
+The mobile home page has an editorial flight hero, one-tap sample upgrade, a new fictional hotel concept image, route cards driven by the demo fares, a warm ivory and midnight/champagne design system and a premium ticket layout. The two original generated illustrations are illustrative, not photos of partner assets.

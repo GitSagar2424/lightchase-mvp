@@ -152,3 +152,93 @@ input[type=date]{min-width:0;display:block;-webkit-appearance:none}input[type=ra
 .partner-active{border-radius:13px;border:1px solid #cfe3d7;background:#eff8f3;padding:13px;margin:12px 0}
 .partner-active h3{margin-top:8px;margin-bottom:3px}
 .partner-active p{margin:0}
+
+/* Luxury editorial refresh: elegant typography, champagne highlights and warm paper. */
+:root{--bg:#f7f3eb;--panel:#fffefa;--panel2:#f4efe5;--fg:#122437;--muted:#5a6571;--navy:#10243b;--accent:#f1d6a0;--line:#e4dccc;--shadow:0 8px 25px #182b3e12;--r:21px}
+html{background:#08182b;scroll-behavior:auto}
+body{background:var(--bg)}
+.top{background:#0b1b2df7;border-bottom:1px solid #b791503b;backdrop-filter:blur(18px)}
+.brand-text{color:#fff9ed;letter-spacing:.17em}
+.brand-text>span{color:#b8c5d1}
+.brand-plus{color:#f1d6a0}
+.brand-mark{border:1px solid #c497536b;box-shadow:0 0 14px #e3b86a1a}
+.demo-pill{border-color:#ba965c80;background:#1c2d40;color:#f4ddb2}
+.demo-pill .dot{background:#e8c183;box-shadow:0 0 0 3px #e8c18320}
+.demo-bar{background:#f1e8d7;border-color:#d6c8ad;color:#635028}
+.hero{min-height:305px;background:#0b1c31 url('./assets/luxury-flight.webp') 63% center/cover no-repeat}
+.hero-shade{background:linear-gradient(90deg,#081625e8 0%,#0b192da8 38%,#0b192d22 100%),linear-gradient(0deg,#0b1a2dcd 0%,transparent 65%)}
+.hero-content{padding-top:30px;padding-bottom:54px}
+.hero-label{font-size:10px;letter-spacing:.19em;color:#f3dba7}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(43px,10vw,62px);line-height:.99;letter-spacing:-.05em;margin:12px 0 12px;text-shadow:0 4px 18px #06132166}
+.hero h1 em{font-weight:400;color:#f5dca7}
+.hero p{font-size:14px;max-width:285px;color:#f0ede7;line-height:1.5}
+.card{background:var(--panel);border-color:#e7dece}
+.quick-search{background:#fffdfa;border:1px solid #e8d7bb;box-shadow:0 12px 35px #101a3028;border-top:3px solid #c8a063;padding:18px}
+.quick-heading h2{font:400 27px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#10243b}
+.eyebrow{color:#846834;letter-spacing:.13em}
+.link-action{color:#785929}
+.quick-search .route-field{background:#f7f4ed;border-color:#e3daca}
+.quick-search .route-field label{color:#665a47}
+.btn{background:linear-gradient(115deg,#122940,#203d54);box-shadow:0 4px 11px #1027421d}
+.btn:hover:not(:disabled){background:#27475e}
+.hero-action{background:linear-gradient(120deg,#f3d9a8,#d6aa65);color:#17263a;box-shadow:0 5px 13px #94724630}
+.hero-action:hover:not(:disabled){background:#e5c17f}
+.btn.secondary{background:#f3ece0;color:#765526;border-color:#dec9a7}
+.btn.secondary:hover:not(:disabled){background:#e9d9bb}
+.btn.ghost{color:#21394a;background:#fffdf9;border-color:#ded3c2}
+.feature-card{min-height:200px;border:1px solid #b8955c;box-shadow:0 10px 24px #0f203d22}
+.feature-card:before{background:linear-gradient(90deg,#091a2ce9 0%,#0b1d30c9 43%,#0b1c3050 76%,#091a2c15 100%)}
+.feature-content{max-width:75%;padding:20px;gap:7px}
+.feature-content strong{font:400 28px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.feature-content small{color:#f2e9d7;font-size:12px;line-height:1.4}
+.feature-cta{color:#f1d6a0;font-size:12px}
+.cabin-home .feature-image{background-position:68% center}
+.hotel-home{margin-top:0;min-height:206px}
+.hotel-home .feature-image{background-image:url('./assets/luxury-stay.webp');background-position:75% center}
+.hotel-intro{min-height:216px;background:linear-gradient(90deg,#0a1c2ee8,#0b1d3055),url('./assets/luxury-stay.webp') 72% center/cover no-repeat;border:1px solid #bb965c}
+.hotel-intro h2,.upgrade-intro h2{font:400 34px/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.upgrade-intro{height:215px;border:1px solid #b8955c}
+.wallet-tile{background:linear-gradient(115deg,#10273d,#1d405b);color:#fff5df;border:1px solid #bb975b;box-shadow:0 9px 20px #22374c26}
+.wallet-tile .eyebrow,.wallet-tile small{color:#f1d5a0}
+.wallet-tile .wallet-symbol,.balance-card .wallet-symbol{background:#e6c58a}
+.wallet-tile .wallet-symbol:before,.balance-card .wallet-symbol:before{border-color:#22384c}
+.wallet-tile .wallet-symbol:after,.balance-card .wallet-symbol:after{border-color:#22384c;background:#e6c58a}
+.wallet-tile .wallet-arrow{color:#f6dca5;background:#ffffff14;border-color:#f0d59c4f}
+.balance-card{background:radial-gradient(ellipse at top right,#2c536a,#10273d 58%,#0a1d2f);border-color:#c6a468}
+.bottom-nav{background:#0b1b2ff5;border-color:#9f84574a}
+.bottom-nav button{color:#b6c1ce}
+.bottom-nav button.active{background:linear-gradient(145deg,#eed6a9,#d8b678);color:#102437}
+.bottom-nav .wallet-icon:after{background:#0b1b2f}
+.bottom-nav button.active .wallet-icon:after{background:#e5c995}
+.view-header .section-title{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:400;letter-spacing:-.04em;line-height:1.08}
+.fare:hover:not(:disabled),.fare.selected,.fare[data-up].selected,.fare[data-choice].selected{background:#f6ecda;border-color:#ad874e;box-shadow:inset 0 0 0 1px #b99460}
+.fare{border-color:#dfd4c4}
+.badge.neutral{background:#f0e6d3;border-color:#dfcaa5;color:#76572b}
+.recommendation{background:#fdf7e8;border-color:#dfcba3}
+.seat-fuselage{background:#f7f4ec;border-color:#d8ccba}
+.seat{background:#f3e6cc;border-color:#c4a87a;box-shadow:inset 0 -4px 0 #e4d3b8}
+.seat.seat-selected{background:#112b43;color:#fff8e7;border-color:#112b43;box-shadow:inset 0 -4px 0 #071a2d}
+.seat-legend i{background:#f3e6cc;border-color:#c4a87a}
+.seat-legend i.selected{background:#112b43;border-color:#112b43}
+.boarding-pass{border-color:#d7c7aa;box-shadow:0 12px 30px #1e2d3a18}
+.boarding-header{background:linear-gradient(120deg,#0a1e32,#254a62);border-bottom:3px solid #cbab70}
+.boarding-header h2{font:400 33px/1.1 Georgia,"Times New Roman",serif}
+.boarding-body{background:#fffdf8}
+.pass-warning{background:#f5e9d1}
+.destination-section{padding:9px 0 0}
+.destination-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:5px 0 13px}
+.destination-heading h2{font:400 27px/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:5px 0 0}
+.destination-heading>small{color:#7a6037;white-space:nowrap}
+.destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.destination-card{position:relative;overflow:hidden;display:grid;gap:3px;text-align:left;padding:15px;background:linear-gradient(135deg,#fffdf8,#f5e9d7);border:1px solid #e1cfb0;border-radius:15px;min-height:138px;box-shadow:0 4px 10px #12283c09;color:#12283c}
+.destination-card:nth-child(2n){background:linear-gradient(125deg,#10283f,#24475b);border-color:#b99c65;color:#fff5e4}
+.destination-card:nth-child(2n) .destination-fare,.destination-card:nth-child(2n) .destination-time{color:#efdec0}
+.destination-code{font-size:10px;font-weight:800;letter-spacing:.17em;color:#846734}
+.destination-card:nth-child(2n) .destination-code{color:#f2d39b}
+.destination-city{font:400 23px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.destination-fare{font-size:13px;color:#695b49}
+.destination-fare strong{font-size:18px;color:inherit;letter-spacing:-.04em}
+.destination-time{font-size:11px;color:#695b49;display:flex;justify-content:space-between;align-items:center}
+.destination-time span{font-size:15px;font-weight:700}
+@media(min-width:651px){.hero{min-height:370px;background-position:63% center}.hero h1{font-size:67px}.feature-content strong{font-size:33px}.feature-card{min-height:235px}}
+@media(max-width:380px){.hero{min-height:297px}.hero h1{font-size:43px}.feature-content{max-width:80%;padding:17px}.feature-content strong{font-size:25px}.quick-search{padding:14px}.view-header .section-title{font-size:31px}.destination-card{padding:12px}.destination-city{font-size:21px}}
