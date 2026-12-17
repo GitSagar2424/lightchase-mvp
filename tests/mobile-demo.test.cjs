@@ -42,3 +42,17 @@ const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../mobile-demo/ma
 assert.equal(manifest.display,'standalone');
 for(const icon of manifest.icons){assert.ok(fs.existsSync(path.join(__dirname,'../mobile-demo',icon.src)));assert.ok(['192x192','512x512'].includes(icon.sizes))}
 console.log('PASS: price lock after repricing, expiry, stock, wallet redemption/reward, sale/fee, persistence, reset and manifest.');
+// Regression: home search must expose genuine route IDs, not literal string fragments.
+const nodes={};
+const node=id=>nodes[id]??=( {value:'',innerHTML:'',replaceChildren(...children){this.children=children;this.value=children[0]?.value||'';}});
+const homeCtx=vm.createContext({document:{getElementById:node},Option:function(text,value){this.text=text;this.value=value},localStorage:storage,console,loadPricing(){},renderAll(){}});
+vm.runInContext(script.slice(0,script.indexOf('function go('))+';populate();',homeCtx);
+assert.deepEqual(nodes.homeRoute.children.map(x=>x.value),['JFK','DXB','DEL','SIN']);
+assert.equal(nodes.homeRoute.children[1].text,'Dubai');
+nodes.homeRoute.value='DXB';
+nodes.homeDate.value='2026-12-18';
+let nav=null, searched=false;
+homeCtx.go=(page,mode)=>{nav=[page,mode]};homeCtx.search=()=>{searched=true};
+const handler=script.match(/\$\('homeSearchForm'\)\.onsubmit=e=>\{[^\n]+\};/)[0];vm.runInContext(handler,homeCtx);nodes.homeSearchForm.onsubmit({preventDefault(){}});
+assert.equal(nodes.route.value,'DXB');assert.equal(nodes.flightDate.value,'2026-12-18');assert.deepEqual(nav,['passenger','book']);assert.equal(searched,true);
+console.log('PASS: home route values and quick-search handoff.');
