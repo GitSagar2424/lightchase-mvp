@@ -1,96 +1,99 @@
-:root{color-scheme:dark;--bg:#080f1c;--panel:#121f31;--panel2:#172a42;--line:#2b405a;--muted:#a9bad0;--fg:#f3f7ff;--blue:#b9d5fa;--r:17px}
-html{scroll-padding-top:calc(100px + env(safe-area-inset-top));scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-body{background:radial-gradient(ellipse at 50% 0,#15263b 0%,#080f1c 53%);min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom));font-size:15px}
-button,input,select{font-size:16px}button{touch-action:manipulation}button:disabled{opacity:.5}button:focus-visible{outline-offset:2px}
-.wrap{max-width:650px;padding-left:18px;padding-right:18px}
-main{max-width:650px;margin-inline:auto;padding-bottom:15px;min-height:calc(100dvh - 180px)}
-.top{padding-top:env(safe-area-inset-top);background:#080f1cf2}
-.head{min-height:65px;padding-top:8px;padding-bottom:8px;flex-wrap:nowrap;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:10px;background:none;letter-spacing:0;text-align:left;padding:0;color:white;min-height:44px}
-.brand-mark{width:38px;height:38px;display:grid!important;place-items:center;background:#203b5a;border-radius:12px;font-size:25px!important;font-weight:750;letter-spacing:-.1em!important;color:#d8ebff!important}
-.brand-text{font-size:14px!important;font-weight:650!important;letter-spacing:.16em!important;color:white!important}
-.brand-text span{font-size:9px;letter-spacing:.1em;color:#a9bad0;margin-top:1px}
-.head .pill{font-size:11px;padding:6px 10px}
-.demo-bar{padding:6px 0;font-size:11px;letter-spacing:.015em;background:#132439}
-.hero{min-height:345px;align-items:flex-end;position:relative;overflow:hidden;background:linear-gradient(0deg,#080f1c 1%,#080f1ce8 20%,#080f1c90 58%,#080f1c15 100%),url('https://lightchase.co.uk/assets/hero-aviation-KyeDt15L.jpg') 63% center/cover no-repeat}
-.hero .wrap{padding-top:108px;padding-bottom:23px}
-.hero h1{font-size:clamp(38px,8vw,59px);line-height:1.04;letter-spacing:-.055em;font-weight:570;margin:10px 0}
-.hero h1 span{color:#d4e6ff}
-.hero p{font-size:15px;max-width:340px;line-height:1.5;margin:10px 0 20px;color:#d2dceb}
-.eyebrow{font-size:10px;font-weight:700;letter-spacing:.13em}
-.hero-action{max-width:300px;width:100%;justify-content:space-between}
-.btn{min-height:48px;border-radius:13px;padding:12px 16px;line-height:1.3}
-.btn.small{min-height:44px;font-size:14px}
-.btn:hover:not(:disabled){transform:none}
-.home-content{padding-top:14px;padding-bottom:20px;display:grid;gap:12px}
-.wallet-tile{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:var(--fg);padding:19px 20px;border:1px solid #3d5c81;border-radius:19px;background:linear-gradient(115deg,#213b5d,#122136)}
-.wallet-tile strong{font-size:30px;line-height:1.1;display:block;letter-spacing:-.04em;margin:8px 0 4px}
-.wallet-tile small{font-size:12px}
-.wallet-arrow{display:grid;place-items:center;background:#9ec1f326;border:1px solid #a4c9ff33;border-radius:50%;font-size:22px;width:44px;height:44px}
-.home-content h2{margin:9px 0 0;font-size:24px;font-weight:600}
-.journey-card{background:#132236;color:var(--fg);border:1px solid var(--line);border-radius:16px;width:100%;display:grid;grid-template-columns:94px minmax(0,1fr) 15px;align-items:center;padding:8px;gap:12px;text-align:left;min-height:106px;overflow:hidden}
-.journey-card img{width:94px;height:88px;object-fit:cover;border-radius:11px;background:#213b5d}
-.journey-card strong{display:block;font-size:18px;line-height:1.24;margin:3px 0}
-.journey-card small{font-size:12px;line-height:1.2;display:block}
-.journey-card .arrow{font-size:26px;color:#a9c9ee}
-.mini-partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
-.mini-partners .btn{font-size:13px;padding-inline:8px}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:50;width:min(100%,650px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1626f7;backdrop-filter:blur(16px);border:1px solid #263b55;border-bottom:0;border-radius:17px 17px 0 0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -8px 30px #05091055;overflow:visible}
-.bottom-nav button{border-radius:11px;min-width:0;min-height:59px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9fb0c6;font-size:11px;white-space:normal;text-align:center}
-.bottom-nav button.active{background:#213852;color:#e7f3ff;font-weight:700}
-.nav-icon{font-size:24px;line-height:1.15;font-weight:500;display:block}
-.bottom-nav button:last-child .nav-icon{font-size:18px;letter-spacing:1px;line-height:1.55}
-.view-header{padding:25px 0 16px}
-.view-header .section-title{font-size:32px;line-height:1.1;font-weight:570;margin:4px 0 8px}
-.view-header .lead{font-size:14px;margin:0}
-.grid,.three,.travel-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.four .card{padding:15px}
-.four .statnum{font-size:clamp(20px,5.5vw,30px)}
-.card{padding:17px;border-radius:17px;background:linear-gradient(130deg,#192b43,#111d2d);border-color:#2a405b}
-.card h3{font-size:20px;line-height:1.25;margin-bottom:10px}
-.card p{font-size:14px;margin:8px 0 14px}
-.form-grid{grid-template-columns:1fr;gap:13px}
-.form-grid .wide{grid-column:auto}
-label{font-size:13px;font-weight:600}
-select,input[type=number],input[type=text],input[type=date]{min-height:48px;font-size:16px;padding:11px 13px;appearance:auto}
-input[type=range]{min-height:44px}
-input[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin:0 7px 0 0}
-#search,#bookConfirm,#lookup,#sample,#acceptUpgrade,#savePricing{width:100%;min-height:48px}
-.actions{gap:8px;margin-top:12px}
-#upgrade-mode .actions{display:grid;grid-template-columns:1fr}
-.fare-grid{grid-template-columns:1fr 1fr;gap:8px}
-.fare{min-height:74px;padding:10px;border-radius:13px;min-width:0;font-size:14px;overflow-wrap:anywhere}
-.fare strong{font-size:22px;margin:4px 0}
-.fare small{font-size:11px}
-.flight{padding:12px;margin-top:10px}
-.route{gap:6px;flex-wrap:nowrap}
-.airport{font-size:27px}
-.route-line{min-width:10px}
-.summary-line{font-size:14px;gap:10px}
-.summary-line>span:last-child,.summary-line>strong{white-space:nowrap}
-.summary-line.total{font-size:17px}
-.quote-img{height:154px}
-.passenger-aside{display:none}
-#passenger[data-mode=book] .passenger-aside{display:grid}
-#passenger[data-mode=book] .lock-card{display:none}
-#passenger[data-mode=upgrade] .passenger-aside{display:grid}
-#passenger[data-mode=upgrade] .sense-card{display:none}
+:root{color-scheme:light;--bg:#f3f5f7;--panel:#fff;--panel2:#edf2f7;--line:#dbe3ec;--fg:#10233b;--muted:#56687c;--blue:#235bb4;--navy:#10233b;--accent:#f0c77e;--ok:#176d50;--warn:#9e4a27;--r:20px;--shadow:0 8px 25px #122c4810;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(94px + var(--safet));scroll-padding-bottom:calc(96px + var(--safeb));background:#e2e8ee}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 0 calc(90px + var(--safeb));max-width:650px;margin-inline:auto;box-shadow:0 0 70px #0b274422}
+button,input,select{font:inherit;color:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{border:0;cursor:pointer;background:none}button:disabled{opacity:.52;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #367bd6;outline-offset:2px}button,a{transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}button:active:not(:disabled){transform:scale(.985)}a{color:#245baa;text-decoration:none}small,.muted{color:var(--muted)}small{font-size:12px}h1,h2,h3,p{overflow-wrap:break-word}
+.wrap{max-width:650px;margin:auto;padding-inline:19px}main{min-height:calc(100dvh - 150px)}
+.top{position:sticky;top:0;z-index:20;padding-top:var(--safet);background:#fffefcf7;border-bottom:1px solid #e8edf3;backdrop-filter:blur(16px)}
+.head{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;padding:0;text-align:left;min-height:44px}
+.brand-mark{width:38px;height:38px;object-fit:cover;border-radius:12px;box-shadow:0 3px 10px #142b4520}
+.brand-text{font-weight:760;font-size:15px;letter-spacing:.13em;line-height:1.2;color:var(--navy);white-space:nowrap}
+.brand-text>span{display:block;font-size:9px;font-weight:660;letter-spacing:.13em;color:#687b90;margin-top:4px}
+.brand-plus{color:#ad7c35}
+.demo-pill{display:flex;align-items:center;gap:6px;font-weight:650;font-size:11px;color:#385d86;border:1px solid #d0deee;background:#f3f8fd;border-radius:30px;padding:7px 10px;white-space:nowrap;min-height:34px}
+.dot{width:7px;height:7px;border-radius:50%;background:#398f72;box-shadow:0 0 0 3px #398f721a}
+.demo-bar{background:#e7edf5;border-bottom:1px solid #d8e2ee;color:#495f79;text-align:center;font-size:11px;font-weight:540;padding:5px 0}
+.hero{position:relative;min-height:269px;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;background:#152b49 url('https://lightchase.co.uk/assets/hero-aviation-KyeDt15L.jpg') 47% 44%/cover no-repeat}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08101fdc 0%,#10223c8a 52%,#0a152b18 100%),linear-gradient(0deg,#0b1729c9 0%,transparent 55%)}
+.hero-content{margin-inline:0;width:100%;color:#fff;padding-top:32px;padding-bottom:53px}
+.hero-label{font-size:10px;font-weight:700;letter-spacing:.15em;color:#f4d9a8}
+.hero h1{font-size:clamp(42px,10vw,58px);margin:12px 0 10px;font-weight:720;letter-spacing:-.055em;line-height:1.02}
+.hero h1 em{font-style:normal;color:#f5d7a1}
+.hero p{font-size:14px;line-height:1.4;color:#f0f4f9;margin:0;max-width:300px;font-weight:470}
+.home-content{position:relative;display:grid;gap:14px;padding-top:0;padding-bottom:23px}
+.card{background:#fff;border:1px solid #e0e7ee;border-radius:var(--r);padding:18px;min-width:0;box-shadow:var(--shadow);overflow:hidden}
+.card h2,.card h3{font-weight:720;color:var(--navy);letter-spacing:-.035em;line-height:1.22;margin:0 0 12px}
+.card h3{font-size:20px}.card p{font-size:14px;color:var(--muted);margin:8px 0 15px;line-height:1.55}
+.quick-search{margin-top:-30px;z-index:2;overflow:visible;padding:17px;box-shadow:0 10px 25px #1b304a18}
+.quick-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:7px;margin-bottom:14px}
+.eyebrow{display:block;color:#476c97;font-size:10px;font-weight:740;text-transform:uppercase;letter-spacing:.14em;line-height:1.35}
+.quick-heading h2{font-size:24px;margin:3px 0 0;line-height:1.13}
+.link-action{color:#255da6;font-weight:700;font-size:11px;line-height:1.25;text-align:right;min-height:44px;padding:4px 0;white-space:normal}
+.quick-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.route-field{min-width:0;display:flex;align-items:center;gap:8px;border:1px solid #d6e0ea;border-radius:13px;padding:10px 9px;background:#f7f9fb}
+.route-field>div{min-width:0;flex:1}
+.route-field label{font-size:10px;line-height:1.2;color:#62728b;margin:0 0 5px;font-weight:600;white-space:normal}
+.route-field select,.route-field input{width:100%;font-size:14px;font-weight:700;background:transparent;border:0;padding:0;min-height:24px;border-radius:0;color:#152b45}
+.input-icon{display:inline-grid;place-items:center;color:#326bb6;font-size:20px;flex:0 0 21px;width:21px;height:23px}
+.date-icon{width:16px;height:17px;flex-basis:16px;border:1.6px solid #4774a8;border-radius:4px;position:relative;margin-inline:2px}
+.date-icon:before{content:"";position:absolute;top:4px;left:0;right:0;border-top:1.6px solid #4774a8}.date-icon:after{content:"";position:absolute;top:-3px;left:3px;width:7px;height:4px;border-inline:1.7px solid #4774a8}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:700;border-radius:13px;min-height:49px;padding:12px 16px;font-size:15px;line-height:1.25;text-align:center;box-shadow:0 4px 9px #10233b12}
+.btn:hover:not(:disabled){background:#214673}.btn.secondary{background:#eaf0f8;color:#23538a;border:1px solid #d3dfef;box-shadow:none}.btn.secondary:hover:not(:disabled){background:#dbe9fa}.btn.ghost{background:#fff;color:#2c527c;border:1px solid #d5e1ed;box-shadow:none}.btn.ghost:hover:not(:disabled){background:#e8f0f9}.btn.small{padding:9px 13px;min-height:44px;font-size:13px}
+.hero-action{width:100%;justify-content:space-between;background:#143659;font-size:15px;padding-inline:16px}
+.hero-action span{font-size:22px;line-height:1}
+.feature-card{position:relative;overflow:hidden;isolation:isolate;display:block;text-align:left;width:100%;min-height:164px;border-radius:19px;background:#13263e;box-shadow:0 9px 15px #122d4920;color:white;border:1px solid #1b3658;padding:0}
+.feature-image{position:absolute;inset:0;background:url('https://lightchase.co.uk/assets/seatjump-cabin-CZlyi0Rs.jpg') 75% center/cover no-repeat;z-index:-2}
+.feature-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10233bf9 0%,#10233bd9 45%,#10233b54 80%,#0b1a2c22 100%);z-index:-1}
+.feature-content{display:grid;gap:6px;align-content:center;max-width:67%;padding:18px}
+.feature-label{color:#f0c77e;font-size:11px;font-weight:760;letter-spacing:.1em;text-transform:uppercase}
+.feature-content strong{font-size:23px;font-weight:680;line-height:1.12;letter-spacing:-.04em}
+.feature-content small{color:#dce7f6;font-size:11px;line-height:1.25}
+.feature-cta{display:inline-flex;align-items:center;gap:5px;color:#fff;font-weight:700;font-size:12px;padding-top:4px}
+.feature-cta span{color:#f0c77e}
+.wallet-tile{width:100%;display:flex;gap:13px;align-items:center;text-align:left;border:1px solid #d5e2ef;background:linear-gradient(115deg,#e9f1fb,#fdfefe);border-radius:18px;padding:14px 15px;box-shadow:0 3px 12px #13355209;min-height:95px;color:#142a43}
+.wallet-symbol{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:#d4e4f8;position:relative}
+.wallet-symbol:before{content:"";position:absolute;inset:13px 10px 12px;border:2px solid #315f97;border-radius:4px}.wallet-symbol:after{content:"";position:absolute;width:8px;height:6px;border:1.8px solid #315f97;background:#d4e4f8;right:9px;top:19px;border-radius:2px}
+.wallet-details{display:grid;flex:1;min-width:0;gap:2px}
+.wallet-details .eyebrow{font-size:9px}
+.wallet-details strong{font-size:25px;line-height:1.15;letter-spacing:-.04em}
+.wallet-details small{font-size:11px}
+.wallet-arrow{width:33px;height:33px;display:grid;place-items:center;border:1px solid #d7e3f0;background:#fff;border-radius:50%;font-size:26px;color:#315f97;line-height:1;padding-bottom:3px}
+.mini-partners{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mini-partners .btn{font-size:12px;min-height:45px;justify-content:space-between;padding-inline:12px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:50;width:min(100%,650px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fffffff7;backdrop-filter:blur(18px);border:1px solid #e0e7ee;border-bottom:0;border-radius:24px 24px 0 0;padding:8px 5px calc(8px + var(--safeb));gap:1px;box-shadow:0 -7px 24px #10233b18}
+.bottom-nav button{border-radius:15px;min-width:0;min-height:57px;padding:5px 1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#60728a;font-weight:600;font-size:10.5px;line-height:1.25;white-space:normal;text-align:center}
+.bottom-nav button.active{background:#e7f0fb;color:#1d4e88;font-weight:760}
+.nav-icon{position:relative;width:24px;height:24px;display:grid;place-items:center;font-size:22px;color:inherit;line-height:1;font-weight:550}
+.home-icon:before{content:"";position:absolute;left:6px;top:9px;width:12px;height:12px;border:1.8px solid currentColor;border-top:0;border-radius:2px}.home-icon:after{content:"";position:absolute;left:4.5px;top:4px;width:15px;height:15px;transform:rotate(45deg);border-left:1.8px solid currentColor;border-top:1.8px solid currentColor;border-radius:1px}
+.flight-icon{transform:rotate(-13deg)}
+.upgrade-icon:before{content:"";height:18px;border-left:2px solid currentColor;position:absolute;left:11px;top:3px}.upgrade-icon:after{content:"";position:absolute;border-left:2px solid currentColor;border-top:2px solid currentColor;width:9px;height:9px;transform:rotate(45deg);left:6.5px;top:3px;border-radius:1px}
+.wallet-icon:before{content:"";position:absolute;inset:5px 2px 4px;border:1.8px solid currentColor;border-radius:4px}.wallet-icon:after{content:"";position:absolute;width:8px;height:6px;border:1.5px solid currentColor;right:0;top:10px;border-radius:2px;background:#fff}.bottom-nav button.active .wallet-icon:after{background:#e7f0fb}
+.more-icon:before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:7px 0 currentColor,-7px 0 currentColor}
+.view-header{padding:25px 0 18px}.view-header .section-title{font-size:32px;font-weight:750;letter-spacing:-.05em;line-height:1.06;margin:6px 0 8px}.lead{font-size:14px;color:var(--muted);line-height:1.5;margin:0}.section-title{font-size:28px;font-weight:730;line-height:1.13;letter-spacing:-.045em;margin:8px 0 13px}
+.grid,.travel-grid,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-items:start}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.four .card{padding:15px;min-height:103px}.four .statnum{font-size:clamp(23px,5.5vw,33px)}.four .card:nth-child(3),.four .card:nth-child(4){background:#eaf1fb;border-color:#d0dff2}.four small{font-weight:630;display:block;font-size:11px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+label{display:block;color:#435d7c;font-size:13px;font-weight:680;margin-bottom:5px}
+select,input[type=number],input[type=text],input[type=date]{background:#f4f7fa;color:#142a43;border:1px solid #d1dce8;border-radius:12px;padding:12px 13px;width:100%;max-width:100%;min-width:0;font-size:16px;min-height:49px}
+input[type=date]{min-width:0;display:block;-webkit-appearance:none}input[type=range]{width:100%;min-height:44px;accent-color:#2f68a7}input[type=checkbox]{accent-color:#22598f;width:19px;height:19px;margin:0 7px 0 0;vertical-align:middle}
+#search,#bookConfirm,#lookup,#sample,#acceptUpgrade,#savePricing{width:100%;min-height:49px}
+.status{padding:12px 14px;background:#e7f0fb;border:1px solid #c8d9ef;color:#214e7e;font-size:13px;border-radius:12px;margin:13px 0 0}.status.success{background:#eaf7f0;color:#176345;border-color:#b5dfc8}.status.error{background:#fff1ec;color:#933a24;border-color:#edc3b7}.status:empty{display:none}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}#upgrade-mode .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}#upgrade-mode .actions .btn{font-size:13px;padding-inline:8px}
+.section{padding:24px 0}.divider{height:1px;background:#dde6ef;margin:18px 0}.statnum{font-size:32px;letter-spacing:-.045em;font-weight:760;line-height:1.18;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:7px 0;color:#132d4c}
+.flight{border:1px solid #d4e0eb;border-radius:16px;background:#f8fafc;padding:13px;margin-top:12px}.flight .row small{font-size:11px}.route{display:flex;align-items:center;gap:7px;padding:13px 0 8px;flex-wrap:nowrap}.route>div{min-width:0}.route>div:last-child{text-align:right}.route .airport{font-size:29px;font-weight:810;letter-spacing:-.055em;line-height:1.05;color:#173a63}.route small{font-size:11px}.route-line{height:0;min-width:9px;flex:1;border-top:2px dashed #aac0d9}.plane{color:#2f649f;font-size:21px}
+.fare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.fare{background:#fff;border:1px solid #cfdde9;color:#214366;border-radius:13px;padding:12px;text-align:left;min-width:0;min-height:86px;overflow-wrap:anywhere;font-size:14px;font-weight:660}.fare:hover:not(:disabled),.fare.selected{border-color:#2766ac;background:#e7f0fc;box-shadow:inset 0 0 0 1px #3979bd}.fare strong{display:block;color:#12375e;font-size:22px;line-height:1.15;letter-spacing:-.035em;margin:5px 0 4px}.fare small{color:#5c6e83;font-size:11px;font-weight:560;line-height:1.25;display:block}
+.fare[data-up],.fare[data-choice]:not([data-choice=none]){background:linear-gradient(138deg,#fff,#f4f7fb);border-left:3px solid #c29957}.fare[data-up].selected,.fare[data-choice].selected{background:#e7f0fc;border-color:#2766ac}
+.badge{background:#e2f4ea;border:1px solid #c0e6ce;color:#246649;border-radius:50px;font-size:10px;font-weight:700;padding:5px 8px;display:inline-block;line-height:1.2}.badge.neutral{background:#e5edf7;border-color:#ccdceb;color:#315781}
+.tagline{font-size:12px!important;color:#607491!important;margin:0 0 10px!important}.notice-text{font-size:12px!important;line-height:1.45;color:#61758a!important}.summary-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;font-size:14px;color:#405c77}.summary-line>span:last-child,.summary-line>strong{white-space:nowrap}.summary-line strong{color:#183c63}.summary-line.total{border-top:1px solid #cddbe9;margin-top:5px;padding-top:13px;color:#142a43;font-size:17px;font-weight:750}.metric-good{color:#247150!important}.receipt{background:#f2f9f6;border:1px dashed #a8cbbd;border-radius:14px;padding:15px;margin:10px 0}
+.upgrade-intro{height:177px;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;margin-bottom:13px;background:#162c4b url('https://lightchase.co.uk/assets/seatjump-cabin-CZlyi0Rs.jpg') 66% center/cover no-repeat;color:white}.upgrade-intro:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1d32f0,#152c4b50);z-index:-1}.upgrade-intro>div{height:100%;display:grid;align-content:center;gap:9px;padding:17px}.upgrade-intro h2{font-size:27px;letter-spacing:-.04em;line-height:1.1;margin:0}.upgrade-lock{font-size:12px;color:#e3edf9;font-weight:550}.quote-img{width:100%;height:160px;object-fit:cover;border-radius:13px;display:block;margin:10px 0 14px}
+.balance-card{padding:21px;border-radius:21px;background:radial-gradient(ellipse at 100% 0,#365f91,#16395c 60%,#10233b 100%);color:#fff;box-shadow:0 10px 19px #15375928;border:1px solid #24466a}.balance-top{display:flex;justify-content:space-between;align-items:center;gap:9px}.balance-card .eyebrow{color:#d2e3f5}.balance-card .statnum{color:#fff;font-size:42px;margin:16px 0 0}.balance-card p{color:#c7daef;font-size:13px;margin:4px 0 15px}.balance-card .reward-note{color:#e3eefb;font-size:12px;padding-top:11px;border-top:1px solid #ffffff35}.balance-card .reward-note strong{color:#f1cf8d}
+.trip-card{border:1px solid #d5e2ef;border-radius:15px;padding:13px;margin-top:10px;background:#f5f8fb;position:relative}.trip-card strong{font-size:14px;color:#183e65}.trip-card .badge{font-size:10px}.trip-card small{font-size:12px}
+.passenger-aside{display:none}#passenger[data-mode=book] .passenger-aside,#passenger[data-mode=upgrade] .passenger-aside{display:grid}#passenger[data-mode=book] .lock-card,#passenger[data-mode=upgrade] .sense-card{display:none}.sense-card{background:#edf4fc;border-color:#d5e3f4}.sense-card h3{margin-top:6px;font-size:19px}.sense-card p{margin-bottom:0}.lock-card{box-shadow:none}.lock-card .quote-img{display:none}
 #passenger .section,#airline .section{padding:8px 0}
-.statnum{font-size:30px}
-#results,#upgradeCheckout,#upgradeOffers,#bookingCheckout{scroll-margin-top:10px;scroll-margin-bottom:90px}
-.step{padding:12px;flex-wrap:nowrap;align-items:center;gap:9px}
-.step button{margin-left:auto;flex-shrink:0}
-.step .number{width:26px;height:26px}
-.step strong{font-size:14px}
-.more-card{margin-block:0 12px}
-.more-row{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;background:transparent;color:var(--fg);padding:13px 0;border-bottom:1px solid var(--line);min-height:53px}
-.more-row:last-child{border:0}
-.more-row strong,.more-row small{display:block}
-.more-row small{font-size:12px;margin-top:4px}
-.more-row > span:last-child{color:#b7d3f6;font-size:24px;flex-shrink:0}
-.table-wrap{max-width:100%;overflow-x:auto}
-#install[hidden],.segments[hidden],[hidden]{display:none!important}
-@media(min-width:651px){main{border-inline:1px solid #26374e;background:#0a1321}.hero .wrap{padding-top:140px}.hero{min-height:410px}.wrap{padding-inline:24px}.journey-card{grid-template-columns:120px minmax(0,1fr) 15px}.journey-card img{width:120px}.bottom-nav button{font-size:12px}}
-@media(max-width:360px){.wrap{padding-inline:12px}.hero h1{font-size:37px}.journey-card{grid-template-columns:72px minmax(0,1fr) 12px;gap:9px}.journey-card img{width:72px}.journey-card strong{font-size:16px}.card{padding:14px}.fare strong{font-size:19px}.bottom-nav button{font-size:10px}.brand-text{font-size:12px!important}}
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #dbe4ed}th{font-weight:700;color:#517194;background:#f1f5f9}td:last-child,th:last-child{text-align:right}.bar-track{height:13px;display:flex;overflow:hidden;border-radius:10px;background:#dfe7f1;margin:12px 0}.bar-airline{background:#467cb6}.bar-fee{background:#c5a569}.chart-row{margin:13px 0}.chart-bar{height:8px;background:#dfe7f0;border-radius:10px;overflow:hidden;margin-top:5px}.chart-bar div{height:100%;background:#4f87c4;border-radius:10px}
+.steps{display:grid;gap:9px}.step{border:1px solid #d7e2ee;border-radius:13px;padding:12px;background:#f8fafc;display:flex;align-items:center;gap:9px;flex-wrap:nowrap}.step .number{width:27px;height:27px;display:grid;place-items:center;flex:0 0 27px;border-radius:50%;background:#e0ebf8;color:#225b99;font-weight:750;font-size:12px}.step button{margin-left:auto;flex-shrink:0}.step strong{font-size:13px}.step small{font-size:11px}
+.more-card{margin-block:0 13px}.more-row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;background:transparent;color:#21456a;padding:13px 0;border-bottom:1px solid #dce4ee;width:100%;min-height:52px}.more-row:last-child{border:0}.more-row strong,.more-row small{display:block}.more-row small{margin-top:4px}.more-row>span:last-child{color:#4777aa;font-size:22px;flex-shrink:0}
+.empty{padding:15px 0;color:#60778f}.compact{margin:0!important}.sr-only{position:absolute;left:-9999px}.hide,[hidden]{display:none!important}
+#results,#upgradeCheckout,#upgradeOffers,#bookingCheckout{scroll-margin-top:12px;scroll-margin-bottom:85px}
+@media(min-width:651px){.wrap{padding-inline:25px}.hero{min-height:355px;background-position:center 45%}.hero-content{padding-bottom:63px}.hero h1{font-size:63px}.quick-search{margin-top:-36px;padding:23px}.quick-fields{gap:12px}.route-field{padding:14px}.feature-card{min-height:190px}.feature-content{padding:24px}.feature-content strong{font-size:29px}.wallet-tile{padding:17px}.bottom-nav button{font-size:12px}.grid:not(.four){grid-template-columns:repeat(2,minmax(0,1fr))}.travel-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid .wide{grid-column:1/-1}}
+@media(max-width:380px){.wrap{padding-inline:13px}.brand-text{font-size:13px}.brand-text>span{font-size:8px}.brand-mark{width:34px;height:34px}.demo-pill{font-size:10px;padding:6px 7px}.hero{min-height:250px}.hero h1{font-size:40px}.quick-search{padding:13px}.quick-heading h2{font-size:22px}.route-field{padding:9px 7px;gap:5px}.route-field select,.route-field input{font-size:12px}.input-icon{font-size:17px;flex-basis:17px}.feature-content{max-width:73%;padding:16px}.feature-content strong{font-size:21px}.card{padding:14px}.fare strong{font-size:19px}.bottom-nav button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
