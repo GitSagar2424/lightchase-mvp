@@ -1,0 +1,96 @@
+:root{color-scheme:dark;--bg:#080f1c;--panel:#121f31;--panel2:#172a42;--line:#2b405a;--muted:#a9bad0;--fg:#f3f7ff;--blue:#b9d5fa;--r:17px}
+html{scroll-padding-top:calc(100px + env(safe-area-inset-top));scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body{background:radial-gradient(ellipse at 50% 0,#15263b 0%,#080f1c 53%);min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom));font-size:15px}
+button,input,select{font-size:16px}button{touch-action:manipulation}button:disabled{opacity:.5}button:focus-visible{outline-offset:2px}
+.wrap{max-width:650px;padding-left:18px;padding-right:18px}
+main{max-width:650px;margin-inline:auto;padding-bottom:15px;min-height:calc(100dvh - 180px)}
+.top{padding-top:env(safe-area-inset-top);background:#080f1cf2}
+.head{min-height:65px;padding-top:8px;padding-bottom:8px;flex-wrap:nowrap;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;background:none;letter-spacing:0;text-align:left;padding:0;color:white;min-height:44px}
+.brand-mark{width:38px;height:38px;display:grid!important;place-items:center;background:#203b5a;border-radius:12px;font-size:25px!important;font-weight:750;letter-spacing:-.1em!important;color:#d8ebff!important}
+.brand-text{font-size:14px!important;font-weight:650!important;letter-spacing:.16em!important;color:white!important}
+.brand-text span{font-size:9px;letter-spacing:.1em;color:#a9bad0;margin-top:1px}
+.head .pill{font-size:11px;padding:6px 10px}
+.demo-bar{padding:6px 0;font-size:11px;letter-spacing:.015em;background:#132439}
+.hero{min-height:345px;align-items:flex-end;position:relative;overflow:hidden;background:linear-gradient(0deg,#080f1c 1%,#080f1ce8 20%,#080f1c90 58%,#080f1c15 100%),url('https://lightchase.co.uk/assets/hero-aviation-KyeDt15L.jpg') 63% center/cover no-repeat}
+.hero .wrap{padding-top:108px;padding-bottom:23px}
+.hero h1{font-size:clamp(38px,8vw,59px);line-height:1.04;letter-spacing:-.055em;font-weight:570;margin:10px 0}
+.hero h1 span{color:#d4e6ff}
+.hero p{font-size:15px;max-width:340px;line-height:1.5;margin:10px 0 20px;color:#d2dceb}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.13em}
+.hero-action{max-width:300px;width:100%;justify-content:space-between}
+.btn{min-height:48px;border-radius:13px;padding:12px 16px;line-height:1.3}
+.btn.small{min-height:44px;font-size:14px}
+.btn:hover:not(:disabled){transform:none}
+.home-content{padding-top:14px;padding-bottom:20px;display:grid;gap:12px}
+.wallet-tile{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:var(--fg);padding:19px 20px;border:1px solid #3d5c81;border-radius:19px;background:linear-gradient(115deg,#213b5d,#122136)}
+.wallet-tile strong{font-size:30px;line-height:1.1;display:block;letter-spacing:-.04em;margin:8px 0 4px}
+.wallet-tile small{font-size:12px}
+.wallet-arrow{display:grid;place-items:center;background:#9ec1f326;border:1px solid #a4c9ff33;border-radius:50%;font-size:22px;width:44px;height:44px}
+.home-content h2{margin:9px 0 0;font-size:24px;font-weight:600}
+.journey-card{background:#132236;color:var(--fg);border:1px solid var(--line);border-radius:16px;width:100%;display:grid;grid-template-columns:94px minmax(0,1fr) 15px;align-items:center;padding:8px;gap:12px;text-align:left;min-height:106px;overflow:hidden}
+.journey-card img{width:94px;height:88px;object-fit:cover;border-radius:11px;background:#213b5d}
+.journey-card strong{display:block;font-size:18px;line-height:1.24;margin:3px 0}
+.journey-card small{font-size:12px;line-height:1.2;display:block}
+.journey-card .arrow{font-size:26px;color:#a9c9ee}
+.mini-partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:5px}
+.mini-partners .btn{font-size:13px;padding-inline:8px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:50;width:min(100%,650px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c1626f7;backdrop-filter:blur(16px);border:1px solid #263b55;border-bottom:0;border-radius:17px 17px 0 0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));gap:2px;box-shadow:0 -8px 30px #05091055;overflow:visible}
+.bottom-nav button{border-radius:11px;min-width:0;min-height:59px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#9fb0c6;font-size:11px;white-space:normal;text-align:center}
+.bottom-nav button.active{background:#213852;color:#e7f3ff;font-weight:700}
+.nav-icon{font-size:24px;line-height:1.15;font-weight:500;display:block}
+.bottom-nav button:last-child .nav-icon{font-size:18px;letter-spacing:1px;line-height:1.55}
+.view-header{padding:25px 0 16px}
+.view-header .section-title{font-size:32px;line-height:1.1;font-weight:570;margin:4px 0 8px}
+.view-header .lead{font-size:14px;margin:0}
+.grid,.three,.travel-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.four .card{padding:15px}
+.four .statnum{font-size:clamp(20px,5.5vw,30px)}
+.card{padding:17px;border-radius:17px;background:linear-gradient(130deg,#192b43,#111d2d);border-color:#2a405b}
+.card h3{font-size:20px;line-height:1.25;margin-bottom:10px}
+.card p{font-size:14px;margin:8px 0 14px}
+.form-grid{grid-template-columns:1fr;gap:13px}
+.form-grid .wide{grid-column:auto}
+label{font-size:13px;font-weight:600}
+select,input[type=number],input[type=text],input[type=date]{min-height:48px;font-size:16px;padding:11px 13px;appearance:auto}
+input[type=range]{min-height:44px}
+input[type=checkbox]{width:19px;height:19px;vertical-align:middle;margin:0 7px 0 0}
+#search,#bookConfirm,#lookup,#sample,#acceptUpgrade,#savePricing{width:100%;min-height:48px}
+.actions{gap:8px;margin-top:12px}
+#upgrade-mode .actions{display:grid;grid-template-columns:1fr}
+.fare-grid{grid-template-columns:1fr 1fr;gap:8px}
+.fare{min-height:74px;padding:10px;border-radius:13px;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.fare strong{font-size:22px;margin:4px 0}
+.fare small{font-size:11px}
+.flight{padding:12px;margin-top:10px}
+.route{gap:6px;flex-wrap:nowrap}
+.airport{font-size:27px}
+.route-line{min-width:10px}
+.summary-line{font-size:14px;gap:10px}
+.summary-line>span:last-child,.summary-line>strong{white-space:nowrap}
+.summary-line.total{font-size:17px}
+.quote-img{height:154px}
+.passenger-aside{display:none}
+#passenger[data-mode=book] .passenger-aside{display:grid}
+#passenger[data-mode=book] .lock-card{display:none}
+#passenger[data-mode=upgrade] .passenger-aside{display:grid}
+#passenger[data-mode=upgrade] .sense-card{display:none}
+#passenger .section,#airline .section{padding:8px 0}
+.statnum{font-size:30px}
+#results,#upgradeCheckout,#upgradeOffers,#bookingCheckout{scroll-margin-top:10px;scroll-margin-bottom:90px}
+.step{padding:12px;flex-wrap:nowrap;align-items:center;gap:9px}
+.step button{margin-left:auto;flex-shrink:0}
+.step .number{width:26px;height:26px}
+.step strong{font-size:14px}
+.more-card{margin-block:0 12px}
+.more-row{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;background:transparent;color:var(--fg);padding:13px 0;border-bottom:1px solid var(--line);min-height:53px}
+.more-row:last-child{border:0}
+.more-row strong,.more-row small{display:block}
+.more-row small{font-size:12px;margin-top:4px}
+.more-row > span:last-child{color:#b7d3f6;font-size:24px;flex-shrink:0}
+.table-wrap{max-width:100%;overflow-x:auto}
+#install[hidden],.segments[hidden],[hidden]{display:none!important}
+@media(min-width:651px){main{border-inline:1px solid #26374e;background:#0a1321}.hero .wrap{padding-top:140px}.hero{min-height:410px}.wrap{padding-inline:24px}.journey-card{grid-template-columns:120px minmax(0,1fr) 15px}.journey-card img{width:120px}.bottom-nav button{font-size:12px}}
+@media(max-width:360px){.wrap{padding-inline:12px}.hero h1{font-size:37px}.journey-card{grid-template-columns:72px minmax(0,1fr) 12px;gap:9px}.journey-card img{width:72px}.journey-card strong{font-size:16px}.card{padding:14px}.fare strong{font-size:19px}.bottom-nav button{font-size:10px}.brand-text{font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
