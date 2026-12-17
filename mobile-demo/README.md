@@ -11,3 +11,13 @@ Run locally with `python -m http.server 8000 --directory mobile-demo`. Open http
 - Prices, fees and rewards use representative assumptions; not commercial terms. No authentication, backend, live airline or AI connection, card entry or real transactions.
 - Service worker caches the app shell. Remote company imagery needs internet access.
 - Android/Chrome: use the install button if the browser exposes it, or the browser menu. iOS/Safari: Share → Add to Home Screen.
+
+## MVP 3.0 workflows
+
+- Select a fictional seat during a new cabin booking or SeatJump upgrade. Seat availability is consistent with the route-level upgrade inventory in this browser; the map is illustrative and is not a real aircraft.
+- Rule-based TravelSense recommendations match available cabin offers to value, comfort or business preferences.
+- Open a clearly marked demo boarding pass in Wallet → Your trips. It is not valid for travel.
+- Open Hotel room upgrades (sample LH4102) to purchase a simulated fixed-price room upgrade using the same local wallet. The investor view records hotel revenue separately.
+- Configure a fictional airline pilot in the Airline portal to demonstrate setting the business upgrade price and stock. No real airline or hotel is connected.
+
+Run regression tests: `node tests/mobile-demo.test.cjs`.

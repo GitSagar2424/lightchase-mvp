@@ -56,3 +56,26 @@ homeCtx.go=(page,mode)=>{nav=[page,mode]};homeCtx.search=()=>{searched=true};
 const handler=script.match(/\$\('homeSearchForm'\)\.onsubmit=e=>\{[^\n]+\};/)[0];vm.runInContext(handler,homeCtx);nodes.homeSearchForm.onsubmit({preventDefault(){}});
 assert.equal(nodes.route.value,'DXB');assert.equal(nodes.flightDate.value,'2026-12-18');assert.deepEqual(nav,['passenger','book']);assert.equal(searched,true);
 console.log('PASS: home route values and quick-search handoff.');
+// MVP 3.0: cabin, recommendations, room sale and partner pilot share the same demo state.
+const c3=vm.createContext({localStorage:storage,console});
+vm.runInContext(core,c3);
+vm.runInContext(`
+ state=fresh();
+ if(seatPlan('JFK','business').available.length!==4) throw Error('Seat map quota');
+ const ticket=state.bookings[0], chosen=availableSeat('JFK','business','5D');
+ if(chosen!=='5D'||!recordSale(quoteFor('JFK','business'),ticket,chosen)) throw Error('Selected seat not recorded');
+ if(ticket.seat!=='5D'||seatPlan('JFK','business').available.includes('5D')||seatPlan('JFK','business').available.length!==3) throw Error('Duplicate seat or quota');
+ if(recommendUpgrade('JFK','value').cabin!=='business'||recommendUpgrade('JFK','comfort').cabin!=='first'||recommendUpgrade('JFK','work').cabin!=='business') throw Error('Preference recommendations');
+ state.prices.JFK.first.seats=0;
+ if(recommendUpgrade('JFK','comfort').cabin!=='business') throw Error('Sold-out recommendation');
+ const h=hotelQuoteFor('deluxe'), p=confirmHotel(h,true);
+ if(p.cash!==6000||p.used!==2500||state.wallet!==120||state.hotelStock.deluxe!==2||!state.hotel.upgraded||state.hotelSales[0].fee!==1275||hotelQuoteValid(h)) throw Error('Hotel purchase/wallet/revenue');
+ if(!configurePartner('DXB',700,4)||quoteFor('DXB','business').price!==70000||seatPlan('DXB','business').available.length!==4||!state.partner.active) throw Error('Partner pilot');
+ if(configurePartner('unknown',700,4)||configurePartner('DXB',700,1.5)||configurePartner('DXB',0,4)) throw Error('Invalid partner configuration');
+ save();
+`,c3);
+const latest=JSON.parse(data.get('lightchase-mobile-demo-v1'));
+assert.equal(latest.bookings[0].seat,'5D');
+assert.equal(latest.hotelSales[0].fee,1275);
+assert.equal(latest.partner.route,'DXB');
+console.log('PASS: selected seat, duplicate prevention, recommendations, hotel redemption and fee, partner inventory.');
