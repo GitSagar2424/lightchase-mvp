@@ -1,0 +1,8 @@
+{
+  "name": "lightchase-duffel-pilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test-mode search and cabin upsell proof of concept",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {"start":"node server.cjs","test":"node --test server.test.cjs"}
+}

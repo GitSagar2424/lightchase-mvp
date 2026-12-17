@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1b2d"><title>Lightchase | Duffel test pilot</title><meta name="description" content="Lightchase SeatJump cabin upgrade test pilot."><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="head"><a class="brand" href="/"><img src="/icon.png" alt="" width="40" height="40"><span>LIGHTCHASE<small>LOYAGO + SEATJUMP</small></span></a><span class="pill"><i></i> TEST PILOT</span></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">THE ART OF TRAVELLING WELL</p><h1>Make every<br>journey <em>extraordinary.</em></h1><p>Explore premium cabin offers with the Duffel test API.</p></div></section>
+<div class="wrap">
+<section class="connection" aria-label="API configuration"><span class="connection-dot" aria-hidden="true"></span><div><strong id="connectionTitle">Checking API configuration…</strong><p id="connectionDetail" role="status">This pilot uses only test-mode credentials.</p></div></section>
+<section class="card search-panel">
+<div class="eyebrow">LOYAGO FLIGHTS</div><h2>Where to next?</h2>
+<form id="searchForm">
+<div class="fields"><label>From <input id="origin" value="LHR" maxlength="3" autocomplete="off" required list="airports" aria-label="Origin airport code"></label><label>To <input id="destination" value="JFK" maxlength="3" autocomplete="off" required list="airports" aria-label="Destination airport code"></label><label>Departure <input id="date" type="date" required></label><label>Cabin <select id="cabin"><option value="economy">Economy</option><option value="premium_economy">Premium Economy</option><option value="business">Business</option><option value="first">First</option></select></label></div>
+<datalist id="airports"><option value="LHR">London Heathrow</option><option value="JFK">New York</option><option value="BOM">Mumbai</option><option value="DXB">Dubai</option><option value="SIN">Singapore</option><option value="DEL">Delhi</option><option value="CDG">Paris</option><option value="SFO">San Francisco</option><option value="NRT">Tokyo</option><option value="SYD">Sydney</option></datalist>
+<div class="options"><label><input id="direct" type="checkbox" checked> Direct flights only</label><span>1 adult · one way</span></div>
+<label>Private pilot access code <input id="accessCode" type="password" autocomplete="off" minlength="10" maxlength="256" placeholder="Provided by your administrator"></label>
+<p class="micro">The code is kept only in this page's memory. Never enter your Duffel token here.</p>
+<button class="primary" id="searchButton" type="submit" disabled>Search Duffel sandbox <span>→</span></button>
+<button class="secondary" type="button" id="previewButton">Explore a fictional example</button>
+</form>
+<p class="micro">No payments or real bookings. Test inventory and prices may not reflect real airline offers.</p>
+</section>
+<section id="resultsPanel" hidden aria-live="polite"><div class="section-heading"><div><p class="eyebrow">YOUR FLIGHTS</p><h2>Choose your journey</h2></div><span id="sourceLabel" class="source"></span></div><div id="results"></div></section>
+<section id="detailPanel" hidden aria-live="polite"><div class="section-heading"><div><p class="eyebrow">SEATJUMP</p><h2>Elevate your journey</h2></div></div><div id="selected"></div><div class="actions"><button class="primary" id="upsellButton">Check premium cabin offers <span>→</span></button><button class="secondary" id="seatButton">View available seat map</button></div><div id="details"></div></section>
+<div id="message" role="status" hidden></div>
+<section class="disclaimer"><h3>Investor presentation</h3><p>This pilot demonstrates pre-booking offers and seat maps when supported by Duffel. Direct access to an airline's discounted unsold premium inventory is not yet established.</p><a href="https://lightchase-mobile-demo.onrender.com/">Open the original mobile investor demo ↗</a></section>
+</div></main>
+<footer>Lightchase · test environment · no live travel transactions</footer>
+</body></html>
