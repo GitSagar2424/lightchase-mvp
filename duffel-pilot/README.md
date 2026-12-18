@@ -17,3 +17,16 @@ The status endpoint checks configuration but does not claim credentials are vali
 
 Docs: https://duffel.com/docs/api/overview/test-mode ; https://duffel.com/docs/api/offer-requests/create-offer-request ; https://duffel.com/docs/api/v2/offers ; https://duffel.com/docs/api/v2/seat-maps/get-seat-maps .
 Run locally with \`npm test\` and \`npm start\`. No dependencies beyond Node 20+. Tests use mocked HTTP responses, not a real Duffel token.
+
+## Loyago Stays (development preview)
+Open `/stays` or choose Hotels from the flight pilot. The new page supports one room for 1–2 adults, 1–30 nights and six preset city destinations plus Duffel's documented sandbox test-hotel location. The fictional example is explicitly labeled and needs no API credentials. For provider-backed results, use the existing server-side test token and pilot access code; separate Duffel Stays entitlement is required. The app does NOT assume flight API access implies Stays access.
+
+Protected POST endpoints:
+- `/api/stays/search` sends a constrained request to `/stays/search`, returns normalized hotel names, supplied ratings/review scores, amenities, the starting total for the entire stay and opaque expiring handles.
+- `/api/stays/rates` fetches the full rates for a selected search result via `/stays/search_results/{id}/actions/fetch_all_rates`. The browser can compare total prices for the selected hotel, dates and guests, with currency, rate inclusions and available payment/cancellation terms supplied by Duffel. Rates are previews, not final quotes or guaranteed upgrades.
+
+Stays intentionally shares the pilot's request quota and test-only credential guard; all provider IDs and tokens stay server-side. No bookings, quotes, guest identities or payments are accepted. An entitlement error is explicitly reported rather than silently switching to fictional inventory. Existing flight endpoints remain unchanged. Tests mock Stays responses and denial; a successful real Stays API call has not yet been verified. Once access is granted, use the documented test hotel location first.
+
+Docs: https://duffel.com/docs/guides/getting-started-with-stays ; https://duffel.com/docs/guides/test-hotels ; https://duffel.com/docs/api/v2/search/stays-search ; https://duffel.com/docs/api/v2/search-result/fetch-all-rates .
+
+For a standalone investor example that does not use the API or ask for credentials, run `node build-stays-preview.cjs` and publish only the generated `stays-preview/` directory as a static site. The flight navigation points to the existing pilot. Do not configure secrets for this static preview.
