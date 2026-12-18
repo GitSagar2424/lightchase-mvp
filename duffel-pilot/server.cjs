@@ -3,8 +3,9 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const {validateStay,normalizeStay,normalizeRates}=require('./stays.cjs');
 const CABINS = new Set(['economy','premium_economy','business','first']);
-const STATIC = {'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/flight.webp':['flight.webp','image/webp'],'/icon.png':['icon.png','image/png']};
+const STATIC = {'/stays':['stays.html','text/html; charset=utf-8'],'/stays.js':['stays.js','text/javascript; charset=utf-8'],'/stays.css':['stays.css','text/css; charset=utf-8'],'/stay.webp':['stay.webp','image/webp'],'/':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/flight.webp':['flight.webp','image/webp'],'/icon.png':['icon.png','image/png']};
 const fail = (status,message) => Object.assign(new Error(message),{status});
 const hash = value => crypto.createHash('sha256').update(value).digest();
 const secureEqual = (expected,provided) => typeof provided==='string' && provided.length<=256 && crypto.timingSafeEqual(hash(expected),hash(provided));
@@ -38,10 +39,12 @@ function createApp({token=process.env.DUFFEL_ACCESS_TOKEN||'',code=process.env.P
   token=token.trim();
   const testToken=token.startsWith('duffel_test_')&&token.length>12;
   const ready=testToken&&code.length>=10&&code.length<=256;
-  const offers=new Map(),attempts=new Map();let budgetStart=clock(),budget=0;
+  const offers=new Map(),stays=new Map(),attempts=new Map();let budgetStart=clock(),budget=0;
   function prune(){
     const now=clock();for(const [k,v] of offers)if(v.until<=now)offers.delete(k);
     while(offers.size>500)offers.delete(offers.keys().next().value);
+    for(const [k,v] of stays)if(v.until<=now)stays.delete(k);
+    while(stays.size>300)stays.delete(stays.keys().next().value);
     for(const [k,v] of attempts)if(now-v.at>60000)attempts.delete(k);
     while(attempts.size>1000)attempts.delete(attempts.keys().next().value);
   }
@@ -64,6 +67,7 @@ function createApp({token=process.env.DUFFEL_ACCESS_TOKEN||'',code=process.env.P
     let data;try{data=await r.json()}catch{throw fail(502,'Duffel returned an unexpected response.')}
     if(!r.ok){
       const codes=safeArray(data?.errors).map(e=>e.code);
+      if(apiPath.startsWith('/stays/')&&(r.status===401||r.status===403))throw fail(502,'Duffel rejected Stays access. Ask the administrator to check the test credential and Stays entitlement.');
       if(r.status===401||r.status===403)throw fail(502,'Duffel rejected the test credential or permission. Ask the administrator to check it.');
       if(r.status===429)throw fail(429,'Duffel has temporarily limited requests. Please try later.');
       if(codes.includes('unsupported_action'))throw fail(422,'This airline or source does not support this feature.');
@@ -103,7 +107,7 @@ function createApp({token=process.env.DUFFEL_ACCESS_TOKEN||'',code=process.env.P
       if(req.method==='GET'&&STATIC[p]){
         const [file,type]=STATIC[p],content=await fs.promises.readFile(path.join(__dirname,'public',file));res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});return res.end(content);
       }
-      if(req.method!=='POST'||!['/api/search','/api/upsells','/api/seats'].includes(p))return json(404,{error:'Not found.'});
+      if(req.method!=='POST'||!['/api/search','/api/upsells','/api/seats','/api/stays/search','/api/stays/rates'].includes(p))return json(404,{error:'Not found.'});
       const origin=req.headers.origin;
       if(origin&&new URL(origin).host!==req.headers.host)throw fail(403,'Same-origin requests only.');
       allowRequest(req);
@@ -112,6 +116,26 @@ function createApp({token=process.env.DUFFEL_ACCESS_TOKEN||'',code=process.env.P
         const search=validateSearch(body,clock());
         const data=await callDuffel('/air/offer_requests?return_offers=true&supplier_timeout=12000','POST',search);
         return json(200,{source:'duffel_test',offers:remember(data?.offers)});
+      }
+      if(p==='/api/stays/search'){
+        const search=validateStay(body,clock());
+        const data=await callDuffel('/stays/search','POST',search);
+        if(!data||data.live_mode===true||!Array.isArray(data.results))throw fail(502,'Unexpected Stays test response.');
+        const hotels=data.results.slice(0,30).map(r=>{
+          const handle=crypto.randomUUID(),hotel=normalizeStay(r,handle,clock());
+          if(!hotel)return null;
+          stays.set(handle,{id:r.id,until:Math.min(Date.parse(r.expires_at),clock()+20*60000)});
+          return hotel;
+        }).filter(Boolean);
+        return json(200,{source:'duffel_test',hotels});
+      }
+      if(p==='/api/stays/rates'){
+        if(!body||typeof body.handle!=='string')throw fail(400,'Select a hotel from your results.');
+        const stay=stays.get(body.handle);
+        if(!stay||stay.until<=clock())throw fail(410,'This hotel result has expired. Search again.');
+        const data=await callDuffel('/stays/search_results/'+encodeURIComponent(stay.id)+'/actions/fetch_all_rates','POST');
+        if(!data||data.live_mode===true||data.id!==stay.id)throw fail(502,'Unexpected Stays rate response.');
+        return json(200,{source:'duffel_test',rates:normalizeRates(data,clock())});
       }
       const id=resolve(body);
       if(p==='/api/upsells'){

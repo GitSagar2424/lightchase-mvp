@@ -59,3 +59,42 @@ test('Provider errors sanitized and request quota respected',async()=>{
   const result=await post('/api/search',query);assert.equal(result.status,422);assert.ok(!(await result.text()).includes('secret provider message'));assert.equal((await post('/api/search',query)).status,429);assert.equal(count,1);
  });
 });
+
+const {validateStay,normalizeRates}=require('./stays.cjs');
+const stayQuery={city:'test_hotels',checkIn:'2026-12-31',checkOut:'2027-01-03',adults:2};
+const mockStay={id:'srr_mock_hotel',expires_at:'2026-12-17T12:25:00Z',cheapest_rate_total_amount:'345.00',cheapest_rate_currency:'GBP',accommodation:{name:'Mock Hotel',rating:4,review_score:8.8,review_count:123,location:{address:{city_name:'Test City',country_code:'GB'}}}};
+const mockRates={...mockStay,accommodation:{...mockStay.accommodation,rooms:[{name:'Classic king',rates:[{id:'rat_mock_classic',name:'Room only',total_amount:'345.00',total_currency:'GBP',expires_at:mockStay.expires_at,board_type:'room_only'}]},{name:'Suite',rates:[{id:'rat_mock_suite',name:'Breakfast',total_amount:'500.00',total_currency:'GBP',expires_at:mockStay.expires_at,board_type:'breakfast_included',cancellation_timeline:[{before:'2026-12-30T00:00:00Z',refund_amount:'500.00',currency:'GBP'}]}]}]}};
+test('Hotel search validation restricts city, guest count and dates',()=>{
+ const v=validateStay(stayQuery,now);assert.deepEqual(v.location.geographic_coordinates,{latitude:-24.38,longitude:-128.32});assert.equal(v.rooms,1);assert.equal(v.guests.length,2);
+ for(const patch of [{city:'__proto__'},{city:'unknown'},{adults:3},{adults:'2'},{checkIn:'2026-02-30'},{checkOut:'2026-12-30'},{checkOut:'2027-03-01'}])assert.throws(()=>validateStay({...stayQuery,...patch},now));
+});
+test('Stays search and rate selection use server-held test credentials and opaque result handles',async()=>{
+ let calls=0;
+ const fake=async(url,opts)=>{calls++;assert.equal(opts.headers.Authorization,'Bearer duffel_test_mock_credential');assert.equal(opts.headers['Duffel-Version'],'v2');assert.equal(opts.method,'POST');
+ if(url.endsWith('/stays/search')){assert.deepEqual(JSON.parse(opts.body).data,validateStay(stayQuery,now));return Response.json({data:{results:[mockStay,{...mockStay,id:'srr_expired',expires_at:'2026-11-01T00:00:00Z'},{...mockStay,id:'srr_live',live_mode:true}]}})}
+ assert.ok(url.endsWith('/stays/search_results/srr_mock_hotel/actions/fetch_all_rates'));return Response.json({data:mockRates})};
+ await withApp({token:'duffel_test_mock_credential',code,clock:()=>now,fetcher:fake},async({get,post})=>{
+   assert.equal((await get('/stays')).status,200);
+   for(const p of ['/stays.js','/stays.css','/stay.webp'])assert.equal((await get(p)).status,200);
+   assert.equal((await get('/stays.cjs')).status,404);
+   assert.equal((await post('/api/stays/search',stayQuery,'wrong')).status,401);
+   assert.equal((await post('/api/stays/search',stayQuery,code,{Origin:'https://evil.example'})).status,403);
+   assert.equal((await post('/api/stays/rates',{handle:'srr_mock_hotel'})).status,410);
+   const result=await post('/api/stays/search',stayQuery);assert.equal(result.status,200);const d=await result.json();
+   assert.equal(d.source,'duffel_test');assert.equal(d.hotels.length,1);assert.equal(d.hotels[0].total,'345.00');assert.equal(d.hotels[0].review,8.8);assert.ok(!JSON.stringify(d).includes('srr_mock_hotel'));
+   assert.equal((await post('/api/seats',{handle:d.hotels[0].handle})).status,410);
+   const rates=await (await post('/api/stays/rates',{handle:d.hotels[0].handle})).json();
+   assert.equal(rates.rates.length,2);assert.equal(rates.rates[1].total,'500.00');assert.equal(rates.rates[1].cancellation[0].refund,'500.00');assert.ok(!JSON.stringify(rates).includes('rat_mock_suite'));
+   for(const path of ['/api/stays/bookings','/stays/bookings','/api/stays/quotes','/stays/quotes'])assert.equal((await post(path,{})).status,404);
+   assert.equal(calls,2);
+ });
+});
+test('Stays entitlement errors are honest; live tokens never reach Stays',async()=>{
+ let calls=0;
+ await withApp({token:'duffel_test_mock_credential',code,clock:()=>now,fetcher:async()=>{calls++;return Response.json({errors:[{message:'secret provider detail'}]},{status:403})}},async({post})=>{
+  const r=await post('/api/stays/search',stayQuery);assert.equal(r.status,502);const d=await r.json();assert.match(d.error,/Stays entitlement/);assert.doesNotMatch(d.error,/secret provider detail/);
+ });
+ await withApp({token:'duffel_live_mock',code,clock:()=>now,fetcher:async()=>assert.fail('Live token used')},async({post})=>assert.equal((await post('/api/stays/search',stayQuery)).status,503));
+ assert.equal(calls,1);assert.deepEqual(normalizeRates({...mockRates,live_mode:true},now),[]);
+ assert.deepEqual(normalizeRates(mockRates,Date.parse('2026-12-17T13:00:00Z')),[]);
+});

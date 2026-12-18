@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1b2d"><title>Loyago Stays | LightChase test pilot</title><meta name="description" content="Compare hotel rooms and preview a more memorable stay in the Loyago pilot."><link rel="icon" href="/icon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/stays.css"><script defer src="/stays.js"></script></head>
+<body>
+<header><div class="head"><a class="brand" href="/"><img src="/icon.png" alt="" width="40" height="40"><span>LIGHTCHASE<small>LOYAGO + SEATJUMP</small></span></a><span class="pill"><i></i> TEST PILOT</span></div></header>
+<main>
+<section class="hero stays-hero"><div><p class="eyebrow">LOYAGO STAYS</p><h1>Stay somewhere<br><em>extraordinary.</em></h1><p>Discover your perfect hotel and compare the rooms that make every trip special.</p><small>Illustrative destination imagery</small></div></section>
+<div class="wrap">
+<nav class="travel-nav" aria-label="Travel products"><a href="/">Flights</a><a aria-current="page" href="/stays">Hotels &amp; room upgrades</a></nav>
+<section class="connection" aria-label="API status"><span class="connection-dot" aria-hidden="true"></span><div><strong id="stayStatus">Checking test configuration…</strong><p id="stayStatusDetail" role="status">Hotel access must be enabled by Duffel; no live booking is possible.</p></div></section>
+<section class="card search-panel">
+<h2>Find your stay</h2>
+<form id="stayForm">
+<label>Destination <select id="city"><option value="london">London</option><option value="new_york">New York</option><option value="dubai">Dubai</option><option value="mumbai">Mumbai</option><option value="paris">Paris</option><option value="singapore">Singapore</option><option value="test_hotels">Duffel test hotels (sandbox only)</option></select></label>
+<div class="fields stay-fields"><label>Check-in <input id="checkIn" type="date" required></label><label>Check-out <input id="checkOut" type="date" required></label></div>
+<div class="fields stay-fields"><label>Guests <select id="adults"><option value="1">1 adult</option><option value="2" selected>2 adults</option></select></label><label>Rooms <input value="1 room" aria-label="One room" readonly></label></div>
+<label class="stay-fields">Private pilot access code <input id="stayCode" type="password" autocomplete="off" minlength="10" maxlength="256" placeholder="Provided by your administrator"></label>
+<p class="micro">Only enter the pilot access code. Never enter your Duffel API token.</p>
+<button class="primary" id="staySearch" type="submit" disabled>Search Duffel test hotels <span>→</span></button>
+<button class="secondary" id="stayExample" type="button">Explore fictional hotels</button>
+</form>
+<p class="micro">No real availability, reservations, payments or personal details.</p>
+</section>
+<div id="stayMessage" class="message" role="status" hidden></div>
+<section id="stayResultsPanel" aria-live="polite" hidden><div class="section-heading"><div><h2>Choose your hotel</h2><p class="micro" id="staySummary"></p></div><span class="source" id="staySource"></span></div><div id="stayResults"></div></section>
+<section id="roomPanel" hidden><div class="section-heading"><div><p class="eyebrow">SEATJUMP ROOM COMPARISON</p><h2 id="roomTitle">Make it your own</h2></div></div><p class="micro" id="roomNotice">Select an alternative room to see the total price difference.</p><div id="roomList"></div></section>
+<section class="disclaimer"><h3>Investor preview</h3><p>Compare actual test rates when Stays access is enabled, or explicitly fictional room examples without credentials. Prices are for the requested stay and may change. A room comparison is not a confirmed hotel upgrade. No booking or payment is taken.</p><a href="https://lightchase-mobile-demo.onrender.com/">Explore the Loyago mobile demo ↗</a></section>
+</div></main>
+<footer>LightChase · test environment · no live travel transactions</footer>
+</body></html>
